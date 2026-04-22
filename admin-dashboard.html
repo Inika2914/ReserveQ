@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Authorized Campus Resource Booking Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Authorized Campus Resource Booking Portal</h1>
+    </header>
+    <nav>
+        <a href="admin-dashboard.html">Admin Dashboard</a>
+        <a href="#">Manage Facilities</a>
+        <a href="#">Manage Faculty Users</a>
+        <a href="#">System Settings</a>
+        <a href="login.html">Logout</a>
+    </nav>
+    <main>
+        <h2>Central Administration Dashboard</h2>
+        <p>Review and definitively manage all incoming facility booking requests below. Maintain campus resource
+            integrity by strictly enforcing the booking guidelines.</p>
+
+        <div
+            style="background-color: #f1f8ff; padding: 15px; border-radius: 5px; border: 1px solid #cce5ff; margin-bottom: 20px;">
+            <strong>System Notification:</strong> You have 2 pending facility requests requiring your immediate
+            attention.
+        </div>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Req ID</th>
+                        <th>Faculty Name</th>
+                        <th>Facility Requested</th>
+                        <th>Scheduled Date & Time</th>
+                        <th>Stated Motive</th>
+                        <th>Admin Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#BKG98236</td>
+                        <td>Prof. Sarah Jenkins</td>
+                        <td>Seminar Hall</td>
+                        <td>Oct 20, 2026 | 10:00 AM</td>
+                        <td>AI Research Guest Lecture</td>
+                        <td>
+                            <button class="btn-success" style="margin-top: 0; padding: 6px 10px;">Approve</button>
+                            <button class="btn-danger"
+                                style="margin-top: 0; padding: 6px 10px; margin-left: 5px;">Reject</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#BKG98235</td>
+                        <td>Dr. Michael Williams</td>
+                        <td>Auditorium</td>
+                        <td>Oct 25, 2026 | 09:00 AM</td>
+                        <td>Department Annual Meeting</td>
+                        <td>
+                            <button class="btn-success" style="margin-top: 0; padding: 6px 10px;">Approve</button>
+                            <button class="btn-danger"
+                                style="margin-top: 0; padding: 6px 10px; margin-left: 5px;">Reject</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <h3>Quick System Actions</h3>
+            <div style="display: flex; gap: 15px;">
+                <button style="background-color: #555;">Add New Facility</button>
+                <button style="background-color: #555;">Export Booking Reports</button>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

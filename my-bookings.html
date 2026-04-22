@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Authorized Campus Resource Booking Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Authorized Campus Resource Booking Portal</h1>
+    </header>
+    <nav>
+        <a href="faculty-dashboard.html">Dashboard</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <a href="book-facility.html">Book Facility</a>
+        <a href="login.html">Logout</a>
+    </nav>
+    <main>
+        <h2>My Bookings</h2>
+        <p>Your current and past facility booking requests are listed below.</p>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Req ID</th>
+                        <th>Facility</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#BKG98236</td>
+                        <td>Seminar Hall</td>
+                        <td>Oct 20, 2026 | 10:00 AM</td>
+                        <td style="color: #d39e00; font-weight: bold;">Pending Approval</td>
+                        <td><button class="btn-danger" style="margin-top: 0; padding: 8px 15px;">Cancel Request</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#BKG98100</td>
+                        <td>Computer Lab</td>
+                        <td>Oct 15, 2026 | 02:00 PM</td>
+                        <td style="color: #28a745; font-weight: bold;">Approved</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>#BKG97011</td>
+                        <td>Auditorium</td>
+                        <td>Sep 01, 2026 | 09:00 AM</td>
+                        <td style="color: #cc0000; font-weight: bold;">Rejected (Conflict)</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 40px; border-top: 2px solid #eee; padding-top: 20px;">
+            <h3>Booking Calendar View</h3>
+            <p>Below is the calendar snapshot of your scheduled activities for the month.</p>
+            <div
+                style="border: 1px solid #ddd; padding: 40px; text-align: center; color: #888; background-color: #fafafa; border-radius: 5px;">
+                <p><em>[Interactive Calendar Component Placeholder]</em></p>
+                <p>Features: Click on highlighted dates to see booking specifics.</p>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

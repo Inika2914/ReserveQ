@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Facility - Authorized Campus Resource Booking Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Authorized Campus Resource Booking Portal</h1>
+    </header>
+    <nav>
+        <a href="faculty-dashboard.html">Dashboard</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <a href="book-facility.html">Book Facility</a>
+        <a href="login.html">Logout</a>
+    </nav>
+    <main>
+        <h2 style="text-align: center;">Book a Facility</h2>
+
+        <form action="booking-confirmation.html" method="get">
+            <label for="facility">Select Facility:</label>
+            <select id="facility" name="facility" required>
+                <option value="">-- Choose a Facility --</option>
+                <option value="seminar-hall">Seminar Hall</option>
+                <option value="computer-lab">Computer Lab</option>
+                <option value="auditorium">Auditorium</option>
+                <option value="sports-ground">Sports Ground</option>
+                <option value="conference-room">Conference Room</option>
+            </select>
+
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Start Time Slot:</label>
+            <input type="time" id="time" name="time" required>
+
+            <label for="duration">Duration (Hours):</label>
+            <input type="number" id="duration" name="duration" min="1" max="8" value="1" required>
+
+            <label for="purpose">Purpose of Booking:</label>
+            <textarea id="purpose" name="purpose" rows="3"
+                placeholder="Explain the reason for requesting this facility..." required></textarea>
+
+            <button type="submit">Submit Request</button>
+        </form>
+    </main>
+</body>
+
+</html>

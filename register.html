@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty Registration Form - Authorized Campus Resource Booking Portal</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Refined styles for the form validation to match global theme */
+.group { margin-bottom: 5px; display: flex; flex-direction: column; }
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  width: auto;
+  margin-top: 0;
+  margin-right: 5px;
+}
+
+.radio-group, .checkbox-group {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 15px;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+select[multiple] {
+  height: auto;
+  min-height: 120px;
+}
+
+.error {
+  color: #cc0000;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.valid { border-color: #28a745 !important; }
+.invalid { border-color: #cc0000 !important; }
+
+button:disabled {
+  background-color: #888;
+  cursor: not-allowed;
+}
+
+.output {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+    <header>
+        <h1>Authorized Campus Resource Booking Portal</h1>
+    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+        <h2 style="text-align: center;">Faculty Registration Form</h2>
+
+        <form id="form">
+
+        <!-- ===== NAME ===== -->
+        <div class="group">
+          <label>Name</label>
+          <input type="text" id="name">
+          <div class="error" id="nameErr"></div>
+        </div>
+
+        <!-- ===== EMAIL ===== -->
+        <div class="group">
+          <label>Email</label>
+          <input type="text" id="email">
+          <div class="error" id="emailErr"></div>
+        </div>
+
+        <!-- ===== PASSWORD ===== -->
+        <div class="group">
+          <label>Password</label>
+          <input type="password" id="password">
+          <div class="error" id="passErr"></div>
+        </div>
+
+        <!-- ===== PHONE ===== -->
+        <div class="group">
+          <label>Phone</label>
+          <input type="text" id="phone">
+          <div class="error" id="phoneErr"></div>
+        </div>
+
+        <!-- ===== AGE ===== -->
+        <div class="group">
+          <label>Age (18-60)</label>
+          <input type="number" id="age">
+          <div class="error" id="ageErr"></div>
+        </div>
+
+        <!-- ===== RADIO ===== -->
+        <div class="group">
+          <label>Gender</label>
+          <div>
+              <label class="radio-group" style="margin-top: 0"><input type="radio" name="gender" value="female"> Female</label>
+              <label class="radio-group" style="margin-top: 0"><input type="radio" name="gender" value="male"> Male</label>
+          </div>
+          <div class="error" id="radioErr"></div>
+        </div>
+
+        <!-- ===== SELECTION BOX ===== -->
+        <div class="group">
+          <label>Skills (Selection Box)</label>
+          <select id="skills" multiple>
+            <option>CT-PG</option>
+            <option>CT-UG</option>
+            <option>CSE</option>
+            <option>IT</option>
+            <option>CSD</option>
+            <option>ECE</option>
+            <option>EI</option>
+            <option>EEE</option>
+            <option>S&H</option>	
+            <option>CIVIL</option>
+            <option>MECH</option>
+          </select>
+          <div class="error" id="skillsErr"></div>
+        </div>
+
+
+        <!-- ===== CHECKBOX ===== -->
+        <div class="group">
+          <label>Handling Departments</label>
+          <div>
+              <label class="checkbox-group" style="margin-top: 0"><input type="checkbox" name="dept" value="ctpg"> CT-PG</label>
+              <label class="checkbox-group" style="margin-top: 0"><input type="checkbox" name="dept" value="ctug"> CT-UG</label>
+              <label class="checkbox-group" style="margin-top: 0"><input type="checkbox" name="dept" value="softeng"> CSE/IT/CSD</label>
+              <label class="checkbox-group" style="margin-top: 0"><input type="checkbox" name="dept" value="hardeng"> EEE/ECE/EI</label>
+              <label class="checkbox-group" style="margin-top: 0"><input type="checkbox" name="dept" value="sh"> S&H</label>
+              <label class="checkbox-group" style="margin-top: 0"><input type="checkbox" name="dept" value="engnr"> CIVIL/MECH</label>
+          </div>
+          <div class="error" id="checkboxErr"></div>
+        </div>
+
+        <!-- ===== DROPDOWN ===== -->
+        <div class="group">
+          <label>Faciltities Available</label>
+          <select id="facility">
+            <option value="">Select</option>
+            <option>Seminar Hall</option>
+            <option>Computer Lab</option>
+            <option>Auditorium</option>
+            <option>Sports Ground</option>
+            <option>Conference Room</option>
+          </select>
+          <div class="error" id="facilityErr"></div>
+        </div>
+
+        <!-- ===== DATE ===== -->
+        <div class="group">
+          <label>Reservation Date</label>
+          <input type="date" id="date">
+          <div class="error" id="dateErr"></div>
+        </div>
+
+        <!-- ===== FILE ===== -->
+        <div class="group">
+          <label>Upload ID (PDF)</label>
+          <input type="file" id="file" accept="application/pdf">
+          <div class="error" id="fileErr"></div>
+        </div>
+
+        <button type="submit" id="submitBtn" disabled>Submit</button>
+
+        </form>
+
+        <!-- ===== OUTPUT SECTION ===== -->
+        <div class="output" id="output"></div>
+    </main>
+
+<script>
+const btn = document.getElementById("submitBtn");
+
+// ===== TRACK TOUCHED FIELDS =====
+let touched = {};
+
+// ===== MAIN VALIDATION FUNCTION =====
+function validateForm() {
+  let isValid = true;
+
+  // Name
+  let name = document.getElementById("name");
+  if (!/^[A-Za-z ]{2,}$/.test(name.value)) {
+    if (touched.name) showError(name, "nameErr", "Enter valid name");
+    isValid = false;
+  } else clearError(name, "nameErr");
+
+  // Email
+  let email = document.getElementById("email");
+  if (!/^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email.value)) {
+    if (touched.email) showError(email, "emailErr", "Enter valid email");
+    isValid = false;
+  } else clearError(email, "emailErr");
+
+  // Password
+  let pass = document.getElementById("password");
+  if (!/(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}/.test(pass.value)) {
+    if (touched.password) showError(pass, "passErr", "Weak password");
+    isValid = false;
+  } else clearError(pass, "passErr");
+
+  // Phone
+  let phone = document.getElementById("phone");
+  if (!/^[0-9]{10}$/.test(phone.value)) {
+    if (touched.phone) showError(phone, "phoneErr", "Enter 10-digit phone");
+    isValid = false;
+  } else clearError(phone, "phoneErr");
+
+  // Age
+  let age = document.getElementById("age");
+  if (!(age.value >= 18 && age.value <= 60)) {
+    if (touched.age) showError(age, "ageErr", "Age must be 18-60");
+    isValid = false;
+  } else clearError(age, "ageErr");
+
+  // Dropdown (Facility)
+  let facility = document.getElementById("facility");
+  if (facility.value === "") {
+    if (touched.facility) showError(facility, "facilityErr", "Select a facility");
+    isValid = false;
+  } else clearError(facility, "facilityErr");
+
+  // Selection Box
+  let skills = document.getElementById("skills");
+  let selectedSkills = [...skills.options].filter(o => o.selected);
+  if (selectedSkills.length === 0) {
+    if (touched.skills) showError(skills, "skillsErr", "Select at least one skill");
+    isValid = false;
+  } else clearError(skills, "skillsErr");
+
+  // Radio (Gender)
+  let radio = document.querySelector('input[name="gender"]:checked');
+  if (!radio) {
+    if (touched.gender) document.getElementById("radioErr").innerText = "Select gender";
+    isValid = false;
+  } else document.getElementById("radioErr").innerText = "";
+
+  // Checkbox (Dept)
+  let checkboxes = document.querySelectorAll('input[name="dept"]:checked');
+  if (checkboxes.length === 0) {
+    if (touched.dept) document.getElementById("checkboxErr").innerText = "Select at least one department";
+    isValid = false;
+  } else document.getElementById("checkboxErr").innerText = "";
+
+  // Date
+  let date = document.getElementById("date");
+  if (!date.value) {
+    if (touched.date) showError(date, "dateErr", "Select date");
+    isValid = false;
+  } else clearError(date, "dateErr");
+
+  // File
+  let file = document.getElementById("file");
+  if (file.files.length === 0 || file.files[0].type !== "application/pdf") {
+    if (touched.file) showError(file, "fileErr", "Upload PDF only");
+    isValid = false;
+  } else clearError(file, "fileErr");
+
+  btn.disabled = !isValid;
+  return isValid;
+}
+
+// ===== HELPER FUNCTIONS =====
+function showError(input, id, message) {
+  input.classList.add("invalid");
+  input.classList.remove("valid");
+  document.getElementById(id).innerText = message;
+}
+
+function clearError(input, id) {
+  input.classList.remove("invalid");
+  input.classList.add("valid");
+  document.getElementById(id).innerText = ""; // no message on success
+}
+
+// ===== EVENT LISTENERS =====
+document.querySelectorAll("input, select").forEach(el => {
+  el.addEventListener("focus", () => {
+    touched[el.id || el.name] = true;
+  });
+
+  el.addEventListener("input", validateForm);
+  el.addEventListener("change", validateForm);
+});
+
+// ===== FORM SUBMIT =====
+document.getElementById("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (validateForm()) {
+    let skillsList = [...document.getElementById("skills").selectedOptions].map(o => o.value);
+    
+    let nameVal = document.getElementById("name").value;
+    let emailVal = document.getElementById("email").value;
+    let facilityVal = document.getElementById("facility").value;
+
+    let output = `
+      <b>Name:</b> ${nameVal}<br>
+      <b>Email:</b> ${emailVal}<br>
+      <b>Facility:</b> ${facilityVal}<br>
+      <b>Skills:</b> ${skillsList.join(", ")}
+    `;
+
+    let outputDiv = document.getElementById("output");
+    outputDiv.innerHTML = output;
+    outputDiv.style.display = "block";
+  }
+});
+</script>
+
+</body>
+</html>

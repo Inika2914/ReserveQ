@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Authorized Campus Resource Booking Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Authorized Campus Resource Booking Portal</h1>
+    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <main>
+        <div style="text-align: center;">
+            <h2>Welcome to the Booking Portal</h2>
+            <p>This portal is dedicated to authorized faculty and administrators to seamlessly book campus resources
+                such as seminar halls, auditoriums, computer labs, and more.</p>
+            <p>Please <a href="login.html" style="color: #004080; font-weight: bold;">Login</a> or <a
+                    href="register.html" style="color: #004080; font-weight: bold;">Register</a> to start booking
+                facilities for your academic and administrative activities.</p>
+
+            <!-- Image Carousel -->
+            <div class="carousel" id="mainCarousel">
+                <div class="carousel-track-wrapper">
+                    <div class="carousel-track" id="carouselTrack">
+
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&q=80"
+                                alt="Seminar Hall">
+                            <div class="carousel-caption">
+                                <strong>Seminar Hall</strong> &mdash; Capacity: 150 | Projector &amp; Audio System Available
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=900&q=80"
+                                alt="Computer Lab">
+                            <div class="carousel-caption">
+                                <strong>Computer Lab</strong> &mdash; Capacity: 60 | Latest PCs &amp; High-Speed Internet
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=900&q=80"
+                                alt="Auditorium">
+                            <div class="carousel-caption">
+                                <strong>Auditorium</strong> &mdash; Capacity: 500 | Main Stage for Events &amp; Inaugurations
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=900&q=80"
+                                alt="Conference Room">
+                            <div class="carousel-caption">
+                                <strong>Conference Room</strong> &mdash; Capacity: 20 | Board Meetings &amp; Presentations
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80"
+                                alt="Sports Ground">
+                            <div class="carousel-caption">
+                                <strong>Sports Ground</strong> &mdash; Outdoor Facility for Track, Field &amp; Tournaments
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <button class="carousel-btn carousel-btn-prev" onclick="moveCarousel(-1)" aria-label="Previous">&#10094;</button>
+                <button class="carousel-btn carousel-btn-next" onclick="moveCarousel(1)" aria-label="Next">&#10095;</button>
+
+                <!-- Dots -->
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+            <!-- End Carousel -->
+
+        </div>
+    </main>
+
+    <script>
+        const track = document.getElementById('carouselTrack');
+        const slides = track.querySelectorAll('.carousel-slide');
+        const dotsContainer = document.getElementById('carouselDots');
+        let current = 0;
+        let autoTimer;
+
+        // Build dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('span');
+            dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => goTo(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        function goTo(index) {
+            current = (index + slides.length) % slides.length;
+            track.style.transform = 'translateX(-' + (current * 100) + '%)';
+            document.querySelectorAll('.carousel-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === current);
+            });
+        }
+
+        function moveCarousel(dir) {
+            goTo(current + dir);
+            resetAuto();
+        }
+
+        function resetAuto() {
+            clearInterval(autoTimer);
+            autoTimer = setInterval(() => goTo(current + 1), 4500);
+        }
+
+        resetAuto();
+    </script>
+</body>
+
+</html>
